@@ -1,6 +1,8 @@
 title: Mediocre Engineering
 description: Not Good, but Good Enough.
 lang: sv
+url: https://mediocre-engineering.xyz
+author: Mediocre Engineering
 
 # YouTube video ID of the beach-sound video that plays behind the quotes.
 # It's the part after "v=" in the URL, e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX
@@ -25,8 +27,13 @@ defaults:
 markdown: kramdown
 kramdown:
   input: GFM
-  syntax_highlighter_opts:
-    disable: true
+  syntax_highlighter: rouge
+
+# RSS/Atom feed at /feed.xml (a plugin GitHub Pages supports out of the box)
+plugins:
+  - jekyll-feed
+feed:
+  path: feed.xml
 
 exclude:
   - README.md

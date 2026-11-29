@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="Flow: a Markdown file in _posts is pushed to GitHub, GitHub Pages builds it with Jekyll, and the HTML is served on mediocre-engineering.xyz">
+  <style>
+    text { font-family: Inter, system-ui, sans-serif; fill: #eef2ee; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #a9c0bd; }
+    .box { fill: #17343d; stroke: #2a4a52; stroke-width: 1.5; }
+    .arrow { stroke: #e6c79c; stroke-width: 2; fill: none; marker-end: url(#a); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e6c79c"/>
+    </marker>
+  </defs>
+  <rect width="760" height="200" rx="12" fill="#0b1d23"/>
+  <rect class="box" x="24" y="60" width="150" height="80" rx="10"/>
+  <text class="t" x="99" y="96" text-anchor="middle">my-post.md</text>
+  <text class="s" x="99" y="118" text-anchor="middle">in _posts/</text>
+
+  <rect class="box" x="214" y="60" width="150" height="80" rx="10"/>
+  <text class="t" x="289" y="96" text-anchor="middle">git push</text>
+  <text class="s" x="289" y="118" text-anchor="middle">to master</text>
+
+  <rect class="box" x="404" y="60" width="150" height="80" rx="10"/>
+  <text class="t" x="479" y="96" text-anchor="middle">GitHub Pages</text>
+  <text class="s" x="479" y="118" text-anchor="middle">builds with Jekyll</text>
+
+  <rect class="box" x="594" y="60" width="142" height="80" rx="10"/>
+  <text class="t" x="665" y="96" text-anchor="middle">Live site</text>
+  <text class="s" x="665" y="118" text-anchor="middle">~1 minute later</text>
+
+  <path class="arrow" d="M176 100 H210"/>
+  <path class="arrow" d="M366 100 H400"/>
+  <path class="arrow" d="M556 100 H590"/>
+</svg>
