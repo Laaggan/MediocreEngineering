@@ -78,7 +78,7 @@ results = model.train(
 
 ### Results
 
-Unfortunately the results are not too promising with about half of the labeled fish remaining undetected. Which is not good enough for deploying in a fish counting scenario, which most probably also has a quite different data distribution as well.
+Unfortunately the results are not too promising. On the validation set about half of the 218 labeled fish get an IoU close to zero, meaning they are not detected at all, and the median IoU is only 0.059. Which is not good enough for deploying in a fish counting scenario, which most probably also has a quite different data distribution as well.
 
 ![Histogram of box IoU on the validation set. Mean 0.390, median 0.059, n = 218 fish](/assets/img/djup-fisk-1/yolo-validation-iou-histogram.png)
 
@@ -86,7 +86,7 @@ Unfortunately the results are not too promising with about half of the labeled f
 
 ## Out of sample data
 
-So how do we perform on something more similar to what would be interesting to our use case? I got an example video from the Swedish service [fiskdata.se](https://fiskdata.se/) containing some migrating fish in a Swedish setting and the model at least doesn't do much worse than the open vocabulary model, and the inference time is also much faster and closer to being able to do real time fish tracking than using YOLO-World.
+So how do we perform on something more similar to what would be interesting to our use case? I got an example video from the Swedish service [fiskdata.se](https://fiskdata.se/) containing some migrating fish in a Swedish setting. Unfortunately the custom model performs worse than YOLO-World here: after the full training run it only detects the fin of the fish in the foreground and misses the fish in the background completely. The one upside is the inference time, 20.7 ms per frame compared to 1073.7 ms for YOLO-World, which is about 50 times faster and a lot closer to being able to do real time fish tracking.
 
 This was the model when I had only trained it for 10 epochs:
 
