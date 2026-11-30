@@ -1,10 +1,8 @@
 ---
 title: "Djupfisk #1: Can a foundation model help me count fish?"
-date: 2026-11-30
+description: Using Segment Anything to grow a fish dataset, and training a YOLO model to count fish. With mediocre results.
 tags: [computer-vision, yolo, sam, fish]
 ---
-
-# Djupfisk #1: Can a foundation model help me count fish?
 
 ## Background
 
@@ -28,7 +26,7 @@ for i, r in enumerate(model.track(source=path_to_video, stream=True)):
     cv2_imshow(r.plot())
 ```
 
-![YOLO-World detecting "fish" in a frame from a Swedish fish counter video](images/yolo-world-inference.png)
+![YOLO-World detecting "fish" in a frame from a Swedish fish counter video](/assets/img/djup-fisk-1/yolo-world-inference.png)
 
 ```text
 video 1/1 (frame 121/300) fiskdata-eman-emsfors-20261030-1626.mp4: 384x640 3 fishs, 1073.7ms
@@ -52,9 +50,9 @@ From all of these segmentations I would then calculate the bounding boxes to the
 
 Doing this we find that we get a median IoU of 0.89 which at least to my naive little mind looks really promising. Looking at some actual segmentations it looks quite good as well. I think some of the worst segmentations can be due to data handling since I took the long way of calculating the centerpoint of the segmentation, not realizing that all segmentations existed in the localization labels and had a ground truth center point… I couldn't be bothered to redo it for this blog post.
 
-![Histogram of IoU between SAM segmentations and human annotated DeepFish masks. Mean 0.804, median 0.890, n = 390 instances](images/sam-iou-histogram.png)
+![Histogram of IoU between SAM segmentations and human annotated DeepFish masks. Mean 0.804, median 0.890, n = 390 instances](/assets/img/djup-fisk-1/sam-iou-histogram.png)
 
-![The four best (IoU ≈ 0.98) and four worst (IoU = 0) SAM segmentations compared to the ground truth](images/sam-best-worst.png)
+![The four best (IoU ≈ 0.98) and four worst (IoU = 0) SAM segmentations compared to the ground truth](/assets/img/djup-fisk-1/sam-best-worst.png)
 
 So I segmented all the images that had localization labels.
 
@@ -62,7 +60,7 @@ So I segmented all the images that had localization labels.
 
 So with the successful segmentation test run I confidently continue on this quest to train a fish bounding box model! A small annoying and interesting hiccup in the road was that Claude noticed that all image filenames suggest that they are from only a handful of videos, and performing an ocular investigation of the images that seems to be true. This means that images from the same video are highly correlated, and you can get artificially high performance if you don't make sure that each video only occurs in one of the train, test and validation sets [[5]](#references). I chose to sort the videos by number of frames and then put one in each set of train, test and validation until the test and validation set was sufficiently filled and then put the rest in the training set. I chose this approach since some of the videos were longer than the number of frames in total in the test and validation set, my hypothesis being larger variance in the test set will give more true metrics.
 
-![Number of frames with fish and empty frames per DeepFish video ID](images/video-frame-imbalance.png)
+![Number of frames with fish and empty frames per DeepFish video ID](/assets/img/djup-fisk-1/video-frame-imbalance.png)
 
 So the model was trained with a simple training scheme using a pretrained YOLO model and early stopping with patience 20 for a maximum of 100 epochs.
 
@@ -82,9 +80,9 @@ results = model.train(
 
 Unfortunately the results are not too promising with about half of the labeled fish remaining undetected. Which is not good enough for deploying in a fish counting scenario, which most probably also has a quite different data distribution as well.
 
-![Histogram of box IoU on the validation set. Mean 0.390, median 0.059, n = 218 fish](images/yolo-validation-iou-histogram.png)
+![Histogram of box IoU on the validation set. Mean 0.390, median 0.059, n = 218 fish](/assets/img/djup-fisk-1/yolo-validation-iou-histogram.png)
 
-![The four best and four worst YOLO predictions on the validation set](images/yolo-validation-best-worst.png)
+![The four best and four worst YOLO predictions on the validation set](/assets/img/djup-fisk-1/yolo-validation-best-worst.png)
 
 ## Out of sample data
 
@@ -92,7 +90,7 @@ So how do we perform on something more similar to what would be interesting to o
 
 This was the model when I had only trained it for 10 epochs:
 
-![Djupfisk model after 10 epochs on the same frame](images/djupfisk-10-epochs.png)
+![Djupfisk model after 10 epochs on the same frame](/assets/img/djup-fisk-1/djupfisk-10-epochs.png)
 
 ```text
 video 1/1 (frame 121/300) fiskdata-eman-emsfors-20261030-1626.mp4: 384x640 4 fishs, 11.1ms
@@ -100,7 +98,7 @@ video 1/1 (frame 121/300) fiskdata-eman-emsfors-20261030-1626.mp4: 384x640 4 fis
 
 And this is the actual run with early stopping:
 
-![Djupfisk model trained with early stopping on the same frame](images/djupfisk-early-stopping.png)
+![Djupfisk model trained with early stopping on the same frame](/assets/img/djup-fisk-1/djupfisk-early-stopping.png)
 
 ```text
 video 1/1 (frame 121/300) fiskdata-eman-emsfors-20261030-1626.mp4: 384x640 1 fish, 20.7ms
